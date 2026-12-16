@@ -4,7 +4,7 @@
 
 Carlos Hu · LIBERO-10 · PyTorch · MIT
 
-[Results](#results) · [Architecture](#how-it-works) · [Reproduction](#reproduce) · [Colab](notebooks/Colab_R4_SGVEM_Reproduce.ipynb) · [Experiment log](EXPERIMENTS.md)
+[Results](#results) · [Architecture](#how-it-works) · [Reproduction](#reproduce) · [Checkpoints (HF)](https://huggingface.co/Carlosssmart/Open-JEPA-VEM) · [Colab](notebooks/Colab_R4_SGVEM_Reproduce.ipynb) · [Experiment log](EXPERIMENTS.md)
 
 ## When should a world model trust its memory?
 
@@ -120,10 +120,10 @@ To mirror the original reuse protocol, copy the three verified baseline files in
 
 ## Checkpoints
 
-Git tracks only SHA-256 checksums ([results/SHA256SUMS.txt](results/SHA256SUMS.txt)). The four verified checkpoints (~310 MB total) are attached directly to [GitHub Release `v0.1.0`](https://github.com/ada-jh4026/Open-JEPA-VEM/releases/tag/v0.1.0) — place them under `checkpoints/` and verify with `python scripts/check_cpu.py`. You can also pull or mirror them via Hugging Face Hub (`HF_REPO`):
+Git tracks only SHA-256 checksums ([results/SHA256SUMS.txt](results/SHA256SUMS.txt)). The four verified checkpoints (~310 MB total) are published on [Hugging Face Hub (`Carlosssmart/Open-JEPA-VEM`)](https://huggingface.co/Carlosssmart/Open-JEPA-VEM) and mirrored on [GitHub Release `v0.1.0`](https://github.com/ada-jh4026/Open-JEPA-VEM/releases/tag/v0.1.0):
 
 ```bash
-python scripts/download_weights.py --repo-id "${HF_REPO:?set HF_REPO}"
+python scripts/download_weights.py --repo-id Carlosssmart/Open-JEPA-VEM
 python scripts/check_cpu.py
 bash scripts/setup_env.sh && bash scripts/eval_all.sh
 ```
