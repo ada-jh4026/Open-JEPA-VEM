@@ -1,0 +1,28 @@
+{
+  "sg_vem_hybrid": {
+    "all": {
+      "n_episodes": 50.0,
+      "archive_size": 53.72,
+      "mean_valid_prefix_count": 6.8001,
+      "admission_rate": 0.8915,
+      "quarantine_rate": 0.0455,
+      "novelty_skip_rate": 0.063
+    },
+    "succeeded": {
+      "n_episodes": 17.0,
+      "archive_size": 52.1765,
+      "mean_valid_prefix_count": 6.7071,
+      "admission_rate": 0.9685,
+      "quarantine_rate": 0.0052,
+      "novelty_skip_rate": 0.0263
+    },
+    "failed": {
+      "n_episodes": 33.0,
+      "archive_size": 54.5152,
+      "mean_valid_prefix_count": 6.848,
+      "admission_rate": 0.8518,
+      "quarantine_rate": 0.0663,
+      "novelty_skip_rate": 0.0819
+    }
+  }
+}

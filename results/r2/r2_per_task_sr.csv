@@ -1,0 +1,11 @@
+tid,language,v0_markov,temporal_res_skip,temporal_transformer,temporal_hybrid
+0,put both the alphabet soup and the tomato sau,0.0,20.0,0.0,0.0
+1,put both the cream cheese box and the butter ,60.0,0.0,0.0,20.0
+2,turn on the stove and put the moka pot on it,100.0,100.0,80.0,100.0
+3,put the black bowl in the bottom drawer of th,100.0,80.0,80.0,100.0
+4,put the white mug on the left plate and put t,40.0,0.0,20.0,60.0
+5,pick up the book and place it in the back com,40.0,0.0,0.0,40.0
+6,put the white mug on the plate and put the ch,40.0,0.0,0.0,0.0
+7,put both the alphabet soup and the cream chee,40.0,20.0,40.0,0.0
+8,put both moka pots on the stove,0.0,0.0,0.0,0.0
+9,put the yellow and white mug in the microwave,20.0,0.0,20.0,100.0

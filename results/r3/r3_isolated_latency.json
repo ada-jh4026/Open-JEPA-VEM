@@ -1,0 +1,18 @@
+{
+  "v0_markov": {
+    "ms_per_replan": 4.328,
+    "hz": 231.1
+  },
+  "local_visual_hybrid": {
+    "ms_per_replan": 8.737,
+    "hz": 114.5
+  },
+  "local_prefix_hybrid": {
+    "ms_per_replan": 11.703,
+    "hz": 85.4
+  },
+  "sg_vem_hybrid": {
+    "ms_per_replan": 16.05,
+    "hz": 62.3
+  }
+}

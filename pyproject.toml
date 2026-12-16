@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sg-vem-jepa"
+version = "0.1.0"
+description = "Surprise-gated visual-proprioceptive episodic memory for latent world models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["torch>=2.6", "torchvision>=0.21", "numpy>=2,<3", "einops>=0.7", "timm>=1.0", "h5py>=3.11", "Pillow>=10", "matplotlib>=3.8"]
+[project.optional-dependencies]
+test = ["pytest>=8"]
+hub = ["huggingface-hub>=0.30"]
+train = ["transformers>=4.48,<6","sentencepiece","protobuf","huggingface-hub>=0.30"]
+sim = ["mujoco>=3.2.5,<3.10", "robosuite==1.4.1","bddl","easydict","cloudpickle","gym","imageio","imageio-ffmpeg","pyyaml","future","opencv-python-headless"]
+[project.scripts]
+sgvem-train = "sg_vem_jepa.train_pomdp:main"
+sgvem-eval = "sg_vem_jepa.eval_pomdp:main"
+sgvem-dynamic = "sg_vem_jepa.eval_dynamic_pomdp:main"
+sgvem-plot = "sg_vem_jepa.plot_sgvem_figures:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

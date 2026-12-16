@@ -1,0 +1,91 @@
+{
+  "v0_markov": {
+    "all": {
+      "n_episodes": 0
+    },
+    "succeeded": {
+      "n_episodes": 0
+    },
+    "failed": {
+      "n_episodes": 0
+    }
+  },
+  "local_visual_hybrid": {
+    "all": {
+      "n_episodes": 50.0,
+      "archive_size": 60.5,
+      "mean_valid_prefix_count": 0.0,
+      "admission_rate": 1.0,
+      "quarantine_rate": 0.0,
+      "novelty_skip_rate": 0.0
+    },
+    "succeeded": {
+      "n_episodes": 16.0,
+      "archive_size": 53.0625,
+      "mean_valid_prefix_count": 0.0,
+      "admission_rate": 1.0,
+      "quarantine_rate": 0.0,
+      "novelty_skip_rate": 0.0
+    },
+    "failed": {
+      "n_episodes": 34.0,
+      "archive_size": 64.0,
+      "mean_valid_prefix_count": 0.0,
+      "admission_rate": 1.0,
+      "quarantine_rate": 0.0,
+      "novelty_skip_rate": 0.0
+    }
+  },
+  "local_prefix_hybrid": {
+    "all": {
+      "n_episodes": 50.0,
+      "archive_size": 60.4,
+      "mean_valid_prefix_count": 6.8615,
+      "admission_rate": 1.0,
+      "quarantine_rate": 0.0,
+      "novelty_skip_rate": 0.0
+    },
+    "succeeded": {
+      "n_episodes": 17.0,
+      "archive_size": 53.4118,
+      "mean_valid_prefix_count": 6.7139,
+      "admission_rate": 1.0,
+      "quarantine_rate": 0.0,
+      "novelty_skip_rate": 0.0
+    },
+    "failed": {
+      "n_episodes": 33.0,
+      "archive_size": 64.0,
+      "mean_valid_prefix_count": 6.9375,
+      "admission_rate": 1.0,
+      "quarantine_rate": 0.0,
+      "novelty_skip_rate": 0.0
+    }
+  },
+  "sg_vem_hybrid": {
+    "all": {
+      "n_episodes": 50.0,
+      "archive_size": 60.24,
+      "mean_valid_prefix_count": 6.8593,
+      "admission_rate": 1.0,
+      "quarantine_rate": 0.0,
+      "novelty_skip_rate": 0.0
+    },
+    "succeeded": {
+      "n_episodes": 16.0,
+      "archive_size": 52.25,
+      "mean_valid_prefix_count": 6.693,
+      "admission_rate": 1.0,
+      "quarantine_rate": 0.0,
+      "novelty_skip_rate": 0.0
+    },
+    "failed": {
+      "n_episodes": 34.0,
+      "archive_size": 64.0,
+      "mean_valid_prefix_count": 6.9375,
+      "admission_rate": 1.0,
+      "quarantine_rate": 0.0,
+      "novelty_skip_rate": 0.0
+    }
+  }
+}

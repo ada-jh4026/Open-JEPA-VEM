@@ -1,0 +1,5 @@
+variant,macro_SR_%,libero_10_SR_%,libero_10_lat_ms,s2_mae,gain_vs_blank,gain_vs_shuf,adv_scale_%,push_pull_rev_%,z_rank
+v0_markov,30.0,30.0,17.57,0.0401,0.0,0.0,21.2,100.0,25.8
+temporal_res_skip,40.0,40.0,20.45,0.0397,0.001,0.0003,18.8,100.0,24.8
+temporal_transformer,25.0,25.0,17.1,0.0388,0.0004,0.0005,12.5,100.0,25.9
+temporal_hybrid,40.0,40.0,15.98,0.0396,0.0002,0.0003,12.5,100.0,26.8
