@@ -246,6 +246,106 @@ def plot_fig3_and_fig4(r3_dir: Path, dyn_dir: Path, out_dir: Path) -> None:
     plt.close(fig)
 
 
+def plot_fig5(r3_dir: Path, dyn_dir: Path, out_dir: Path) -> None:
+    blind_dir = r3_dir / "blind_demo45_49"
+    b_cl_p = blind_dir / "blind45_49_clean_closedloop.json"
+    b_sf_p = blind_dir / "blind45_49_clean_surp_filter.json"
+    b_dyn_p = blind_dir / "blind45_49_dynamic_results.json"
+    if not (b_cl_p.exists() and b_sf_p.exists() and b_dyn_p.exists()):
+        return
+
+    d_cl = _load_json(r3_dir / "pomdp_mujoco_closedloop.json")
+    d_sf = _load_json(r3_dir / "pomdp_mujoco_closedloop_surp_filter.json")
+    d_dyn = _load_json(dyn_dir / "dynamic_pomdp_results.json")
+    b_cl = _load_json(b_cl_p)
+    b_sf = _load_json(b_sf_p)
+    b_dyn = _load_json(b_dyn_p)
+
+    panels = [
+        (
+            "(a) Clean LIBERO-10",
+            ["Markov", "Local", "Prefix", "SG-VEM", "SG-VEM\n+filter"],
+            [
+                100.0 * d_cl["v0_markov"]["overall_macro_sr"],
+                100.0 * d_cl["local_visual_hybrid"]["overall_macro_sr"],
+                100.0 * d_cl["local_prefix_hybrid"]["overall_macro_sr"],
+                100.0 * d_cl["sg_vem_hybrid"]["overall_macro_sr"],
+                100.0 * d_sf["sg_vem_hybrid"]["overall_macro_sr"],
+            ],
+            [
+                100.0 * b_cl["v0_markov"]["overall_macro_sr"],
+                100.0 * b_cl["local_visual_hybrid"]["overall_macro_sr"],
+                100.0 * b_cl["local_prefix_hybrid"]["overall_macro_sr"],
+                100.0 * b_cl["sg_vem_hybrid"]["overall_macro_sr"],
+                100.0 * b_sf["sg_vem_hybrid"]["overall_macro_sr"],
+            ],
+        ),
+        (
+            "(b) Camera Blackout (20 ticks)",
+            ["Markov", "Local", "Prefix", "SG-VEM", "SG-VEM\n+bridge"],
+            [
+                100.0 * d_dyn["occlusion_blackout"]["v0_markov"]["overall_sr"],
+                100.0 * d_dyn["occlusion_blackout"]["local_visual"]["overall_sr"],
+                100.0 * d_dyn["occlusion_blackout"]["local_prefix"]["overall_sr"],
+                100.0 * d_dyn["occlusion_blackout"]["sg_vem"]["overall_sr"],
+                100.0 * d_dyn["occlusion_blackout"]["sg_vem_wm_bridge"]["overall_sr"],
+            ],
+            [
+                100.0 * b_dyn["occlusion_blackout"]["v0_markov"]["overall_sr"],
+                100.0 * b_dyn["occlusion_blackout"]["local_visual"]["overall_sr"],
+                100.0 * b_dyn["occlusion_blackout"]["local_prefix"]["overall_sr"],
+                100.0 * b_dyn["occlusion_blackout"]["sg_vem"]["overall_sr"],
+                100.0 * b_dyn["occlusion_blackout"]["sg_vem_wm_bridge"]["overall_sr"],
+            ],
+        ),
+        (
+            "(c) Object Slip / Reset (tick 80)",
+            ["Markov", "Local", "Prefix", "SG-VEM", "SG-VEM\n+reset"],
+            [
+                100.0 * d_dyn["object_slip_reset"]["v0_markov"]["overall_sr"],
+                100.0 * d_dyn["object_slip_reset"]["local_visual"]["overall_sr"],
+                100.0 * d_dyn["object_slip_reset"]["local_prefix"]["overall_sr"],
+                100.0 * d_dyn["object_slip_reset"]["sg_vem"]["overall_sr"],
+                100.0 * d_dyn["object_slip_reset"]["sg_vem_surp_reset"]["overall_sr"],
+            ],
+            [
+                100.0 * b_dyn["object_slip_reset"]["v0_markov"]["overall_sr"],
+                100.0 * b_dyn["object_slip_reset"]["local_visual"]["overall_sr"],
+                100.0 * b_dyn["object_slip_reset"]["local_prefix"]["overall_sr"],
+                100.0 * b_dyn["object_slip_reset"]["sg_vem"]["overall_sr"],
+                100.0 * b_dyn["object_slip_reset"]["sg_vem_surp_reset"]["overall_sr"],
+            ],
+        ),
+    ]
+
+    fig, axes = plt.subplots(1, 3, figsize=(14.4, 4.6), dpi=300, sharey=True)
+    x = np.arange(5)
+    w = 0.34
+    for idx, (ax, (title, labels, dev_vals, blind_vals)) in enumerate(zip(axes, panels)):
+        b1 = ax.bar(x - w / 2, dev_vals, width=w, label="Dev split (starts 40–44, 50 eps)", color="#5dade2", edgecolor="#222", linewidth=0.7)
+        b2 = ax.bar(x + w / 2, blind_vals, width=w, label="Blind split (starts 45–49, 50 eps)", color="#1e8449", edgecolor="#222", linewidth=0.7)
+        pooled = [(a + b) / 2.0 for a, b in zip(dev_vals, blind_vals)]
+        ax.plot(x, pooled, color="#d35400", marker="D", markersize=5.2, linewidth=0.0, markeredgecolor="#222", markeredgewidth=0.6, label="Combined 100-ep mean", zorder=5)
+        for side_shift, bars in ((-0.03, b1), (0.03, b2)):
+            for bar in bars:
+                v = bar.get_height()
+                ax.text(bar.get_x() + bar.get_width() / 2 + side_shift, v + 1.0, f"{v:.0f}%", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
+        ax.set_xticks(x)
+        ax.set_xticklabels(labels, fontsize=8.8)
+        ax.set_title(title, fontsize=10.8, fontweight="bold")
+        ax.set_ylim(0, 56.0)
+        ax.grid(axis="y", linestyle="--", alpha=0.35)
+        if idx == 0:
+            ax.set_ylabel("Closed-Loop Success Rate (%)", fontsize=10)
+
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", bbox_to_anchor=(0.5, 1.03), ncol=3, fontsize=9.0, frameon=True)
+    fig.suptitle("Development (40–44) vs. Strictly Held-Out Blind (45–49) Replication on LIBERO-10", fontsize=12, fontweight="bold", y=1.10)
+    fig.tight_layout()
+    fig.savefig(out_dir / "fig5_dev_vs_blind_replication.png", dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--results", "--r3-dir", dest="r3_dir", default="results")
@@ -265,6 +365,7 @@ def main() -> None:
     plot_fig1(r3_dir, out_dir)
     plot_fig2(r3_dir, out_dir)
     plot_fig3_and_fig4(r3_dir, dyn_dir, out_dir)
+    plot_fig5(r3_dir, dyn_dir, out_dir)
     generated = sorted(p.name for p in out_dir.glob("*.png"))
     print(f"Generated {len(generated)} publication figures in {out_dir}: {generated}")
 

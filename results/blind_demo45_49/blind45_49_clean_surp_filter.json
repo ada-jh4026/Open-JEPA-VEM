@@ -1,0 +1,123 @@
+{
+  "sg_vem_hybrid": {
+    "suites": {
+      "libero_10": {
+        "sr": 0.4,
+        "n_episodes": 50,
+        "mean_plan_latency_ms": 32.86923525001728
+      }
+    },
+    "per_task": [
+      {
+        "suite": "libero_10",
+        "task_id": 0,
+        "language": "put both the alphabet soup and the tomato sauce in the basket",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 1,
+        "language": "put both the cream cheese box and the butter in the basket",
+        "sr": 0.6
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 2,
+        "language": "turn on the stove and put the moka pot on it",
+        "sr": 1.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 3,
+        "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+        "sr": 0.6
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 4,
+        "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+        "sr": 0.4
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 5,
+        "language": "pick up the book and place it in the back compartment of the caddy",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 6,
+        "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+        "sr": 0.2
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 7,
+        "language": "put both the alphabet soup and the cream cheese box in the basket",
+        "sr": 0.4
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 8,
+        "language": "put both moka pots on the stove",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 9,
+        "language": "put the yellow and white mug in the microwave and close it",
+        "sr": 0.8
+      }
+    ],
+    "surprise_stats": {
+      "all": {
+        "n_steps": 2921,
+        "mean": 0.1275,
+        "p50": 0.1078,
+        "p90": 0.2098,
+        "p99": 0.4203
+      },
+      "succeeded": {
+        "n_steps": 1031,
+        "mean": 0.1024,
+        "p50": 0.0907,
+        "p90": 0.1434,
+        "p99": 0.3409
+      },
+      "failed": {
+        "n_steps": 1890,
+        "mean": 0.1412,
+        "p50": 0.1187,
+        "p90": 0.235,
+        "p99": 0.4439
+      }
+    },
+    "memory_admission": {
+      "all": {
+        "n_episodes": 50.0,
+        "archive_size": 50.32,
+        "mean_valid_prefix_count": 6.7559,
+        "admission_rate": 0.8555,
+        "quarantine_rate": 0.0543,
+        "novelty_skip_rate": 0.0902
+      },
+      "succeeded": {
+        "n_episodes": 20.0,
+        "archive_size": 50.85,
+        "mean_valid_prefix_count": 6.6264,
+        "admission_rate": 0.9676,
+        "quarantine_rate": 0.0209,
+        "novelty_skip_rate": 0.0115
+      },
+      "failed": {
+        "n_episodes": 30.0,
+        "archive_size": 49.9667,
+        "mean_valid_prefix_count": 6.8422,
+        "admission_rate": 0.7807,
+        "quarantine_rate": 0.0766,
+        "novelty_skip_rate": 0.1427
+      }
+    },
+    "overall_macro_sr": 0.4
+  }
+}

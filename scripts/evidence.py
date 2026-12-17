@@ -45,6 +45,27 @@ def ledger():
     for scenario, group in read("dynamic_pomdp/dynamic_pomdp_results.json").items():
         for name, d in group.items():
             rows.append(f"- {scenario} · {name} · {d['wins']}/{d['total']}")
+    blind_dir = RESULTS / "blind_demo45_49"
+    if blind_dir.is_dir():
+        rows += ["", "## Blind split (starts 45–49, strictly held out)", ""]
+        for fname in ("blind45_49_clean_closedloop.json", "blind45_49_clean_surp_filter.json"):
+            fp = blind_dir / fname
+            if fp.exists():
+                key = fp.relative_to(RESULTS).as_posix()
+                rows += [f"### {key}", ""]
+                for name, rec in read(key).items():
+                    n = rec["suites"]["libero_10"]["n_episodes"]
+                    counts = [round(t["sr"] * n / len(rec["per_task"])) for t in rec["per_task"]]
+                    assert abs(sum(counts) / n - rec["overall_macro_sr"]) < 1e-7
+                    rows.append(f"- {name} · {sum(counts)}/{n} ({sum(counts)/n:.0%}) · wins by task {counts}")
+                rows.append("")
+        bdyn = blind_dir / "blind45_49_dynamic_results.json"
+        if bdyn.exists():
+            key = bdyn.relative_to(RESULTS).as_posix()
+            rows += [f"### {key}", ""]
+            for scenario, group in read(key).items():
+                for name, d in group.items():
+                    rows.append(f"- {scenario} · {name} · {d['wins']}/{d['total']} ({d['overall_sr']:.0%})")
     for key in ["r3_isolated_latency.json", "r3_surprise_statistics.json", "r3_memory_admission_surp_filter.json"]:
         d = read(key)
         rows += ["", f"## {key}", "", str(d if "latency" in key else d["sg_vem_hybrid"])]

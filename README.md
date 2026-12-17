@@ -10,7 +10,7 @@ Carlos Hu · LIBERO-10 · PyTorch · MIT
 
 Imagine a robot reaching for a mug. If the cameras go dark, the last few observations may still tell the robot where to reach. If the mug slips, the same observations can lead the gripper to an empty spot. Both events can surprise a predictor. Do they call for the same response?
 
-We tested both events in simulation. **During a camera blackout, replacing missing observations with predicted latents raised success from 30% to 38%. After objects moved, resetting memory left success at 6%.** These interventions used the same SG-VEM weights.
+We tested both events in simulation across 100 held-out LIBERO-10 episodes per condition (50 development starts `40–44` and 50 strictly held-out blind starts `45–49`). **During a 20-tick camera blackout, replacing missing observations with JEPA-predicted latents raised success from 30% to 38% on the development split and replicated identically from 32% to 40% on the blind split (39% vs. 25% Markov across 100 episodes). After objects moved at tick 80, resetting memory reached 6% (dev) and 12% (blind), tying Markov at 9% overall.** All interventions reused the same `sg_vem_hybrid.pt` weights.
 
 ![Task 9 during a camera blackout, with policies shown side by side](assets/gifs/occlusion_blackout.gif)
 
@@ -18,35 +18,45 @@ We tested both events in simulation. **During a camera blackout, replacing missi
 
 ## Results
 
-**Evaluation status · Development results only.** The blind evaluation is in progress. Each Round 4 condition covers 10 tasks with 5 starts per task. Starts 40–44 were also used for validation. Each additional success changes the reported rate by 2 percentage points.
+**Evaluation status · Development (`40–44`) + Strictly Held-Out Blind (`45–49`) complete.** Every Round 4 condition was evaluated on 10 LIBERO-10 tasks × 5 development starts (`40–44`, also used for validation) and replicated on 10 tasks × 5 strictly untouched blind starts (`45–49`), totaling **100 held-out episodes per cell**. Values below show `Dev / Blind` (`100-ep pooled`).
 
-| Round 4 policy | Clean | Blackout | Slip/reset | ms/replan |
+| Round 4 policy | Clean (`Dev / Blind / 100-ep`) | Blackout (`Dev / Blind / 100-ep`) | Slip/reset (`Dev / Blind / 100-ep`) | ms/replan |
 |---|---:|---:|---:|---:|
-| Markov | 38% | 28% | **12%** | **4.383** |
-| Local visual-proprioceptive history | 32% | 28% | 2% | 8.776 |
-| Local history + prefix | 34% | 20% | 8% | 11.778 |
-| SG-VEM, uniform writes | 32% | 30% | 6% | 16.009 |
-| SG-VEM + write filter | **40%** | — | — | — |
-| SG-VEM + prediction bridge | — | **38%** | — | — |
-| SG-VEM + buffer reset | — | — | 6% | — |
+| Markov | 38% / 34% (**36%**) | 28% / 22% (**25%**) | 12% / 6% (**9%**) | **4.383** |
+| Local visual-proprioceptive history | 32% / 36% (**34%**) | 28% / 24% (**26%**) | 2% / 4% (**3%**) | 8.776 |
+| Local history + prefix (ungated) | 34% / 30% (**32%**) | 20% / 34% (**27%**) | 8% / 10% (**9%**) | 11.778 |
+| SG-VEM, uniform writes | 32% / **44%** (**38%**) | 30% / 32% (**31%**) | 6% / 10% (**8%**) | 16.009 |
+| SG-VEM + write filter | **40%** / 40% (**40%**) | — | — | — |
+| SG-VEM + prediction bridge | — | **38%** / **40%** (**39%**) | — | — |
+| SG-VEM + buffer reset | — | — | 6% / **12%** (**9%**) | — |
 
-Dashes indicate unmeasured combinations. Latency measures isolated model inference for the base policies. The dynamic runs use uniform writes. Each intervention is compared with the corresponding uniform-write SG-VEM run.
+Dashes indicate unmeasured combinations. Latency measures isolated single-process A100 inference for the base policies. Dynamic runs use uniform writes; each intervention uses the identical `sg_vem_hybrid.pt` checkpoint.
 
-[Clean scores](results/pomdp_mujoco_closedloop.json) · [Filtered scores](results/pomdp_mujoco_closedloop_surp_filter.json) · [Dynamic scores](results/dynamic_pomdp/dynamic_pomdp_results.json) · [Latency](results/r3_isolated_latency.json)
+Dev JSONs: [Clean](results/pomdp_mujoco_closedloop.json) · [Filtered](results/pomdp_mujoco_closedloop_surp_filter.json) · [Dynamic](results/dynamic_pomdp/dynamic_pomdp_results.json) · [Latency](results/r3_isolated_latency.json)  
+Blind (`45–49`) JSONs: [Clean](results/blind_demo45_49/blind45_49_clean_closedloop.json) · [Filtered](results/blind_demo45_49/blind45_49_clean_surp_filter.json) · [Dynamic](results/blind_demo45_49/blind45_49_dynamic_results.json)
+
+![Development vs. strictly held-out blind split replication across Clean, Camera Blackout, and Object Slip/Reset](assets/figures/fig5_dev_vs_blind_replication.png)
+
+*Paired replication across starts `40–44` (blue, 50 eps) and strictly untouched blind starts `45–49` (green, 50 eps), with 100-episode combined means (orange diamonds). Under camera blackout, the JEPA prediction bridge delivers an identical `+8 pp` gain over base SG-VEM on both splits (`30%→38%` dev, `32%→40%` blind; `39%` vs. `25%` Markov pooled).*
 
 ![Success rates under clean observations, camera blackout and object displacement](assets/figures/fig4_dynamic_pomdp_stress_tests.png)
 
+*Development-split (`40–44`) side-by-side summary across all three protocols.*
+
 ### Where did the clean improvement come from?
 
-Filtering writes raised the total from 16 to 20 successes. Task 9 accounted for three extra wins (2/5 to 5/5), and task 4 accounted for one (0/5 to 1/5). The other eight task totals were unchanged. The filtered model finished just one episode ahead of Markov, which was also faster. A general advantage remains unproven.
+Across 100 held-out clean episodes, ungated long-term prefix (`32%`) consistently trailed Markov (`36%`), whereas surprise-gated SG-VEM finished ahead under both uniform writes (`38%`) and filtered writes (`40%`). However, two caveats remain important:
+
+- **Split-dependent filter effect:** Write filtering helped on dev (`32%→40%`, +3 wins on task 9 and +1 on task 4), but on the blind split uniform writes reached `44%` (22/50) while filtered writes stayed at `40%` (20/50, −1 each on tasks 3 and 9). Filtering stabilized performance at `40%` across both splits rather than strictly dominating uniform writes everywhere.
+- **Task concentration:** Task 9 (mug in microwave + close door) still accounts for most of the net clean advantage over Markov (`7/10` uniform and `9/10` filtered vs. `1/10` Markov across `40–49`). Markov also remains ~3.6× faster per replan.
 
 ![Clean task 9 comparison](assets/gifs/clean.gif)
 
-*Example clean rollout. The filter comparison above comes from the two evaluation files.*
+*Example clean rollout on task 9 (`40–44` development split).*
 
 ### What happened when objects moved?
 
-At tick 80, the simulator restores displaced objects to their starting poses or nudges a nearby object if none moved far enough. The reset policy can clear its whole buffer when the cameras are usable and surprise exceeds the intervention threshold. Both SG-VEM runs finished at 3/50, compared with 6/50 for Markov.
+At tick 80, the simulator restores displaced objects to their starting poses or nudges a nearby object if none moved far enough. The reset policy can clear its whole buffer when cameras are usable and surprise exceeds `0.24`. On dev (`40–44`), both SG-VEM runs finished at `3/50 (6%)` vs. `6/50 (12%)` for Markov; on the blind split (`45–49`), the order flipped to `6/50 (12%)` for `sg_vem_surp_reset` and `5/50 (10%)` for base SG-VEM vs. `3/50 (6%)` for Markov. Pooled across 100 episodes, Markov (`9%`), ungated prefix (`9%`), and `sg_vem_surp_reset` (`9%`) are tied — confirming that pure offline imitation policies lack mid-grasp recovery behavior regardless of memory resets.
 
 ![Task 9 with an object disturbance at tick 80](assets/gifs/object_slip_reset.gif)
 

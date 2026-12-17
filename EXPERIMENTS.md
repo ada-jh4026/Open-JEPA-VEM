@@ -52,9 +52,28 @@ Training used an 800-step warmup and weighted binary cross-entropy on matched an
 
 At tick 80 the slip scenario returned displaced free objects to their starting pose or nudged a nearby object if none had moved sufficiently. The resulting disturbance depends on what the policy already moved. With usable cameras, a prediction and enough history, surprise above 0.24 could reset the entire memory buffer. Both SG-VEM variants solved 3/50, versus Markov at 6/50. Equal totals do not imply identical episode outcomes. Resetting history alone did not improve the aggregate.
 
+## Strictly held-out blind evaluation (starts 45–49)
+
+To test whether the Round 4 development observations generalized beyond starts `40–44`, we ran the frozen checkpoints once on untouched starts `45–49` (50 episodes per condition; [clean](results/blind_demo45_49/blind45_49_clean_closedloop.json), [filtered](results/blind_demo45_49/blind45_49_clean_surp_filter.json), [dynamic](results/blind_demo45_49/blind45_49_dynamic_results.json)).
+
+| Policy | Clean (`Dev / Blind / 100-ep`) | Blackout (`Dev / Blind / 100-ep`) | Slip/reset (`Dev / Blind / 100-ep`) |
+|---|---:|---:|---:|
+| Markov | 19/50 · 17/50 (**36%**) | 14/50 · 11/50 (**25%**) | 6/50 · 3/50 (**9%**) |
+| Local visual | 16/50 · 18/50 (**34%**) | 14/50 · 12/50 (**26%**) | 1/50 · 2/50 (**3%**) |
+| Local + prefix (ungated) | 17/50 · 15/50 (**32%**) | 10/50 · 17/50 (**27%**) | 4/50 · 5/50 (**9%**) |
+| SG-VEM (uniform writes) | 16/50 · **22/50** (**38%**) | 15/50 · 16/50 (**31%**) | 3/50 · 5/50 (**8%**) |
+| SG-VEM + write filter | **20/50** · 20/50 (**40%**) | — | — |
+| SG-VEM + prediction bridge | — | **19/50** · **20/50** (**39%**) | — |
+| SG-VEM + buffer reset | — | — | 3/50 · **6/50** (**9%**) |
+
+Three findings stand out across the 100-episode pooled totals:
+1. **Blackout prediction bridging replicated cleanly:** `sg_vem_wm_bridge` gained exactly `+8 pp` over base SG-VEM on both splits (`30%→38%` dev, `32%→40%` blind), reaching `39/100` vs. `25/100` for Markov (`+14 pp`).
+2. **Clean SG-VEM led on blind starts, while write filtering traded peak for consistency:** Both uniform (`44%`) and filtered (`40%`) SG-VEM beat Markov (`34%`) and ungated prefix (`30%`) on starts `45–49`. However, write filtering lost two episodes relative to uniform writes on the blind split (`20/50` vs. `22/50`), so its benefit is split-dependent rather than monotonic. Task 9 again contributed most of the net clean lead over Markov (`5/5` uniform and `4/5` filtered vs. `1/5` Markov on blind starts).
+3. **Slip/reset showed small-sample flip and 100-episode parity:** `sg_vem_surp_reset` rose to `6/50 (12%)` vs. Markov `3/50 (6%)` on blind starts, reversing the dev split (`6%` vs. `12%`) and leaving Markov, ungated prefix, and `sg_vem_surp_reset` tied at `9/100`. Clearing history alone does not solve mid-grasp object displacement without recovery supervision or active replanning.
+
 ## Limits and next experiment
 
-No independent blind split, multi-seed interval or real-robot trial is claimed. Test the same starts across seeds, retain episode-level paired outcomes, and compare prediction against frame hold under several blackout durations. For physical perturbations, log which objects moved and evaluate detection, re-localization and recovery separately.
+Although blind starts `45–49` have now been evaluated, all four weights come from a single training seed (`3072`) in simulation with no real-robot trials. Next steps: replicate training across multiple seeds with paired episode-level statistics, add a frozen-last-latent control under varied blackout durations to separate dark-frame detection from forward prediction, and evaluate recovery data or replanning under physical object disturbances.
 
 ## Source provenance
 

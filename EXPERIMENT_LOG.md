@@ -102,6 +102,32 @@ R4 notebook protocol · LIBERO-10, train 40 demonstrations per task, validate 5,
 - object_slip_reset · sg_vem · 3/50
 - object_slip_reset · sg_vem_surp_reset · 3/50
 
+## Blind split (starts 45–49, strictly held out)
+
+### blind_demo45_49/blind45_49_clean_closedloop.json
+
+- v0_markov · 17/50 (34%) · wins by task [0, 3, 5, 4, 2, 1, 0, 1, 0, 1]
+- local_visual_hybrid · 18/50 (36%) · wins by task [0, 0, 4, 4, 2, 2, 3, 1, 0, 2]
+- local_prefix_hybrid · 15/50 (30%) · wins by task [0, 4, 4, 2, 1, 0, 0, 2, 0, 2]
+- sg_vem_hybrid · 22/50 (44%) · wins by task [0, 3, 5, 4, 2, 0, 1, 2, 0, 5]
+
+### blind_demo45_49/blind45_49_clean_surp_filter.json
+
+- sg_vem_hybrid · 20/50 (40%) · wins by task [0, 3, 5, 3, 2, 0, 1, 2, 0, 4]
+
+### blind_demo45_49/blind45_49_dynamic_results.json
+
+- occlusion_blackout · v0_markov · 11/50 (22%)
+- occlusion_blackout · local_visual · 12/50 (24%)
+- occlusion_blackout · local_prefix · 17/50 (34%)
+- occlusion_blackout · sg_vem · 16/50 (32%)
+- occlusion_blackout · sg_vem_wm_bridge · 20/50 (40%)
+- object_slip_reset · v0_markov · 3/50 (6%)
+- object_slip_reset · local_visual · 2/50 (4%)
+- object_slip_reset · local_prefix · 5/50 (10%)
+- object_slip_reset · sg_vem · 5/50 (10%)
+- object_slip_reset · sg_vem_surp_reset · 6/50 (12%)
+
 ## r3_isolated_latency.json
 
 {'v0_markov': {'ms_per_replan': 4.383, 'hz': 228.2}, 'local_visual_hybrid': {'ms_per_replan': 8.776, 'hz': 113.9}, 'local_prefix_hybrid': {'ms_per_replan': 11.778, 'hz': 84.9}, 'sg_vem_hybrid': {'ms_per_replan': 16.009, 'hz': 62.5}}

@@ -1,0 +1,471 @@
+{
+  "v0_markov": {
+    "suites": {
+      "libero_10": {
+        "sr": 0.34,
+        "n_episodes": 50,
+        "mean_plan_latency_ms": 13.913923651686828
+      }
+    },
+    "per_task": [
+      {
+        "suite": "libero_10",
+        "task_id": 0,
+        "language": "put both the alphabet soup and the tomato sauce in the basket",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 1,
+        "language": "put both the cream cheese box and the butter in the basket",
+        "sr": 0.6
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 2,
+        "language": "turn on the stove and put the moka pot on it",
+        "sr": 1.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 3,
+        "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+        "sr": 0.8
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 4,
+        "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+        "sr": 0.4
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 5,
+        "language": "pick up the book and place it in the back compartment of the caddy",
+        "sr": 0.2
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 6,
+        "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 7,
+        "language": "put both the alphabet soup and the cream cheese box in the basket",
+        "sr": 0.2
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 8,
+        "language": "put both moka pots on the stove",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 9,
+        "language": "put the yellow and white mug in the microwave and close it",
+        "sr": 0.2
+      }
+    ],
+    "surprise_stats": {
+      "all": {
+        "n_steps": 0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      },
+      "succeeded": {
+        "n_steps": 0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      },
+      "failed": {
+        "n_steps": 0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      }
+    },
+    "memory_admission": {
+      "all": {
+        "n_episodes": 0
+      },
+      "succeeded": {
+        "n_episodes": 0
+      },
+      "failed": {
+        "n_episodes": 0
+      }
+    },
+    "overall_macro_sr": 0.34
+  },
+  "local_visual_hybrid": {
+    "suites": {
+      "libero_10": {
+        "sr": 0.36,
+        "n_episodes": 50,
+        "mean_plan_latency_ms": 19.13764735711804
+      }
+    },
+    "per_task": [
+      {
+        "suite": "libero_10",
+        "task_id": 0,
+        "language": "put both the alphabet soup and the tomato sauce in the basket",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 1,
+        "language": "put both the cream cheese box and the butter in the basket",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 2,
+        "language": "turn on the stove and put the moka pot on it",
+        "sr": 0.8
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 3,
+        "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+        "sr": 0.8
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 4,
+        "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+        "sr": 0.4
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 5,
+        "language": "pick up the book and place it in the back compartment of the caddy",
+        "sr": 0.4
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 6,
+        "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+        "sr": 0.6
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 7,
+        "language": "put both the alphabet soup and the cream cheese box in the basket",
+        "sr": 0.2
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 8,
+        "language": "put both moka pots on the stove",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 9,
+        "language": "put the yellow and white mug in the microwave and close it",
+        "sr": 0.4
+      }
+    ],
+    "surprise_stats": {
+      "all": {
+        "n_steps": 0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      },
+      "succeeded": {
+        "n_steps": 0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      },
+      "failed": {
+        "n_steps": 0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      }
+    },
+    "memory_admission": {
+      "all": {
+        "n_episodes": 50.0,
+        "archive_size": 60.44,
+        "mean_valid_prefix_count": 0.0,
+        "admission_rate": 1.0,
+        "quarantine_rate": 0.0,
+        "novelty_skip_rate": 0.0
+      },
+      "succeeded": {
+        "n_episodes": 18.0,
+        "archive_size": 54.1111,
+        "mean_valid_prefix_count": 0.0,
+        "admission_rate": 1.0,
+        "quarantine_rate": 0.0,
+        "novelty_skip_rate": 0.0
+      },
+      "failed": {
+        "n_episodes": 32.0,
+        "archive_size": 64.0,
+        "mean_valid_prefix_count": 0.0,
+        "admission_rate": 1.0,
+        "quarantine_rate": 0.0,
+        "novelty_skip_rate": 0.0
+      }
+    },
+    "overall_macro_sr": 0.36
+  },
+  "local_prefix_hybrid": {
+    "suites": {
+      "libero_10": {
+        "sr": 0.3,
+        "n_episodes": 50,
+        "mean_plan_latency_ms": 22.61753518213257
+      }
+    },
+    "per_task": [
+      {
+        "suite": "libero_10",
+        "task_id": 0,
+        "language": "put both the alphabet soup and the tomato sauce in the basket",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 1,
+        "language": "put both the cream cheese box and the butter in the basket",
+        "sr": 0.8
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 2,
+        "language": "turn on the stove and put the moka pot on it",
+        "sr": 0.8
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 3,
+        "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+        "sr": 0.4
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 4,
+        "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+        "sr": 0.2
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 5,
+        "language": "pick up the book and place it in the back compartment of the caddy",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 6,
+        "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 7,
+        "language": "put both the alphabet soup and the cream cheese box in the basket",
+        "sr": 0.4
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 8,
+        "language": "put both moka pots on the stove",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 9,
+        "language": "put the yellow and white mug in the microwave and close it",
+        "sr": 0.4
+      }
+    ],
+    "surprise_stats": {
+      "all": {
+        "n_steps": 0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      },
+      "succeeded": {
+        "n_steps": 0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      },
+      "failed": {
+        "n_steps": 0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      }
+    },
+    "memory_admission": {
+      "all": {
+        "n_episodes": 50.0,
+        "archive_size": 60.92,
+        "mean_valid_prefix_count": 6.8749,
+        "admission_rate": 1.0,
+        "quarantine_rate": 0.0,
+        "novelty_skip_rate": 0.0
+      },
+      "succeeded": {
+        "n_episodes": 15.0,
+        "archive_size": 53.7333,
+        "mean_valid_prefix_count": 6.7288,
+        "admission_rate": 1.0,
+        "quarantine_rate": 0.0,
+        "novelty_skip_rate": 0.0
+      },
+      "failed": {
+        "n_episodes": 35.0,
+        "archive_size": 64.0,
+        "mean_valid_prefix_count": 6.9375,
+        "admission_rate": 1.0,
+        "quarantine_rate": 0.0,
+        "novelty_skip_rate": 0.0
+      }
+    },
+    "overall_macro_sr": 0.3
+  },
+  "sg_vem_hybrid": {
+    "suites": {
+      "libero_10": {
+        "sr": 0.44,
+        "n_episodes": 50,
+        "mean_plan_latency_ms": 25.353669997915926
+      }
+    },
+    "per_task": [
+      {
+        "suite": "libero_10",
+        "task_id": 0,
+        "language": "put both the alphabet soup and the tomato sauce in the basket",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 1,
+        "language": "put both the cream cheese box and the butter in the basket",
+        "sr": 0.6
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 2,
+        "language": "turn on the stove and put the moka pot on it",
+        "sr": 1.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 3,
+        "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+        "sr": 0.8
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 4,
+        "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+        "sr": 0.4
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 5,
+        "language": "pick up the book and place it in the back compartment of the caddy",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 6,
+        "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+        "sr": 0.2
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 7,
+        "language": "put both the alphabet soup and the cream cheese box in the basket",
+        "sr": 0.4
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 8,
+        "language": "put both moka pots on the stove",
+        "sr": 0.0
+      },
+      {
+        "suite": "libero_10",
+        "task_id": 9,
+        "language": "put the yellow and white mug in the microwave and close it",
+        "sr": 1.0
+      }
+    ],
+    "surprise_stats": {
+      "all": {
+        "n_steps": 2902,
+        "mean": 0.1278,
+        "p50": 0.1065,
+        "p90": 0.2181,
+        "p99": 0.4203
+      },
+      "succeeded": {
+        "n_steps": 1138,
+        "mean": 0.101,
+        "p50": 0.0895,
+        "p90": 0.1457,
+        "p99": 0.2889
+      },
+      "failed": {
+        "n_steps": 1764,
+        "mean": 0.1451,
+        "p50": 0.1208,
+        "p90": 0.2463,
+        "p99": 0.4299
+      }
+    },
+    "memory_admission": {
+      "all": {
+        "n_episodes": 50.0,
+        "archive_size": 59.04,
+        "mean_valid_prefix_count": 6.8338,
+        "admission_rate": 1.0,
+        "quarantine_rate": 0.0,
+        "novelty_skip_rate": 0.0
+      },
+      "succeeded": {
+        "n_episodes": 22.0,
+        "archive_size": 52.7273,
+        "mean_valid_prefix_count": 6.7018,
+        "admission_rate": 1.0,
+        "quarantine_rate": 0.0,
+        "novelty_skip_rate": 0.0
+      },
+      "failed": {
+        "n_episodes": 28.0,
+        "archive_size": 64.0,
+        "mean_valid_prefix_count": 6.9375,
+        "admission_rate": 1.0,
+        "quarantine_rate": 0.0,
+        "novelty_skip_rate": 0.0
+      }
+    },
+    "overall_macro_sr": 0.44
+  }
+}
